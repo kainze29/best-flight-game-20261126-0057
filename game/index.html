@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bromo Sky Run — a flight game over a volcanic island</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+  { "imports": { "three": "./three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="game" aria-label="Bromo Sky Run: fly a bush plane over a volcanic island, thread the rings and land on the coastal strip"></canvas>
+
+<!-- HUD: the numbers a pilot reads at a glance. -->
+<div id="hud" aria-hidden="true">
+  <div id="hud-top">
+    <div class="hud-box"><span class="hud-label">ALT</span><span id="hud-alt">0 FT</span></div>
+    <div class="hud-box"><span class="hud-label">SPD</span><span id="hud-spd">0 KT</span></div>
+    <div class="hud-box"><span class="hud-label">HDG</span><span id="hud-hdg">000°</span></div>
+    <div class="hud-box"><span class="hud-label">V/S</span><span id="hud-vs">+0 FPM</span></div>
+    <div class="hud-box"><span class="hud-label">NEXT</span><span id="hud-next">—</span></div>
+  </div>
+  <div id="hud-left">
+    <div id="hud-mission">RING RUN</div>
+    <div id="hud-objective">Take off and fly the course.</div>
+    <div class="hud-row"><span>TARGETS</span><span id="hud-rings">0/8</span></div>
+    <div class="hud-row"><span>SCORE</span><span id="hud-score">00000</span></div>
+    <div class="hud-row"><span>TIME</span><span id="hud-clock">00:00</span></div>
+    <div class="hud-bar"><span>FUEL</span><div class="bar"><div id="hud-fuel-fill"></div></div></div>
+    <div class="hud-bar"><span>DMG</span><div class="bar"><div id="hud-dmg-fill"></div></div></div>
+  </div>
+  <div id="hud-throttle"><div id="hud-thr-fill"></div><span id="hud-thr-label">THR 0%</span></div>
+  <div id="hud-banner"></div>
+  <div id="hud-warn"></div>
+  <div id="hud-hint"></div>
+</div>
+
+<!-- Title screen. -->
+<div id="screen-title" class="screen">
+  <div class="panel">
+    <h1>BROMO SKY RUN</h1>
+    <p class="tagline">A bush plane, a smoking volcano, and a strip of asphalt by the sea.</p>
+    <div class="missions">
+      <button class="mission-card" data-mission="0">
+        <span class="mission-name">1 · RING RUN</span>
+        <span class="mission-desc">Dawn. Thread 8 gold rings around the caldera, then land.</span>
+      </button>
+      <button class="mission-card" data-mission="1">
+        <span class="mission-name">2 · VILLAGE COURIER</span>
+        <span class="mission-desc">Noon. Medicine for three mountain villages. Fly each green gate.</span>
+      </button>
+      <button class="mission-card" data-mission="2">
+        <span class="mission-name">3 · STORM RESCUE</span>
+        <span class="mission-desc">Dusk. Drop the crate on Lighthouse Point in a storm, then land.</span>
+      </button>
+    </div>
+    <p class="controls">↑↓ pitch · ←→ bank · Shift / Ctrl throttle · F flaps · C camera · X drop crate · B brakes · P pause · M sound</p>
+    <p class="controls">Mouse steers too: click the game to lock the pointer. Land gently on the strip to finish a mission.</p>
+    <p id="best-score" class="best"></p>
+  </div>
+</div>
+
+<!-- Mission complete. -->
+<div id="screen-complete" class="screen" style="display:none">
+  <div class="panel">
+    <h1>MISSION COMPLETE</h1>
+    <p class="tagline">Wheels on the strip. The Bromo Runner is home.</p>
+    <p class="big-score"><span id="complete-score">0</span></p>
+    <p id="complete-detail" class="controls"></p>
+    <div class="buttons">
+      <button data-action="restart">Fly it again</button>
+      <button data-action="next-mission">Next mission</button>
+      <button data-action="title">Change mission</button>
+    </div>
+  </div>
+</div>
+
+<!-- Crashed. -->
+<div id="screen-crashed" class="screen" style="display:none">
+  <div class="panel">
+    <h1>DOWN</h1>
+    <p class="tagline" id="crashed-reason">The Bromo Runner is down.</p>
+    <p id="crashed-score" class="controls"></p>
+    <div class="buttons">
+      <button data-action="restart">Try again</button>
+      <button data-action="title">Change mission</button>
+    </div>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

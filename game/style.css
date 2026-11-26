@@ -1,0 +1,45 @@
+/* Bromo Sky Run: HUD and screens. Dark glass panels, amber accents, big
+   readable numbers; the game canvas is always underneath. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1420; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #e8f4ff; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+#hud-top { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.hud-box { background: rgba(10, 18, 26, .62); border: 1px solid rgba(232, 244, 255, .25); border-radius: 8px; padding: 6px 12px; text-align: center; min-width: 92px; }
+.hud-label { display: block; font-size: 11px; letter-spacing: .14em; color: #9fc4e8; }
+.hud-box span:last-child { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#hud-left { position: absolute; top: 10px; left: 12px; background: rgba(10, 18, 26, .62); border: 1px solid rgba(232, 244, 255, .25); border-radius: 10px; padding: 10px 12px; width: 248px; }
+#hud-mission { font-size: 19px; font-weight: 800; letter-spacing: .06em; color: #ffc93c; }
+#hud-objective { font-size: 13px; line-height: 1.35; margin: 4px 0 8px; color: #d6e8f8; }
+.hud-row { display: flex; justify-content: space-between; font-size: 14px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+.hud-row span:last-child { font-weight: 700; }
+.hud-bar { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-top: 6px; }
+.hud-bar span { width: 34px; color: #9fc4e8; }
+.bar { flex: 1; height: 10px; background: rgba(255,255,255,.14); border-radius: 5px; overflow: hidden; }
+.bar div { height: 100%; width: 100%; border-radius: 5px; }
+#hud-fuel-fill { background: #37e08a; }
+#hud-dmg-fill { background: #ff5a4d; width: 0; }
+#hud-throttle { position: absolute; right: 14px; bottom: 64px; width: 16px; height: 130px; background: rgba(10, 18, 26, .62); border: 1px solid rgba(232, 244, 255, .25); border-radius: 8px; overflow: hidden; }
+#hud-thr-fill { position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background: linear-gradient(#37e08a, #ffc93c); }
+#hud-thr-label { position: absolute; right: 22px; bottom: 0; font-size: 12px; font-weight: 700; white-space: nowrap; }
+#hud-banner { position: absolute; top: 84px; left: 50%; transform: translateX(-50%); background: rgba(10, 18, 26, .72); border: 1px solid rgba(255, 201, 60, .6); color: #ffe9a0; border-radius: 8px; padding: 8px 18px; font-size: 17px; font-weight: 600; opacity: 0; transition: opacity .2s; max-width: 76%; text-align: center; }
+#hud-warn { position: absolute; top: 140px; left: 50%; transform: translateX(-50%); color: #ff5a4d; font-size: 18px; font-weight: 800; letter-spacing: .1em; opacity: 0; animation: blink 0.9s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+#hud-hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 12px; color: rgba(232, 244, 255, .75); background: rgba(10, 18, 26, .5); padding: 5px 12px; border-radius: 6px; white-space: nowrap; }
+
+.screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(6, 10, 18, .45); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #e8f4ff; }
+.panel { background: rgba(10, 18, 26, .86); border: 1px solid rgba(255, 201, 60, .45); border-radius: 16px; padding: 28px 34px; max-width: 620px; text-align: center; box-shadow: 0 18px 60px rgba(0,0,0,.55); }
+.panel h1 { margin: 0 0 4px; font-size: 44px; letter-spacing: .04em; color: #ffc93c; }
+.tagline { margin: 0 0 18px; font-size: 16px; color: #d6e8f8; }
+.missions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.mission-card { display: block; text-align: left; background: rgba(255,255,255,.06); border: 1px solid rgba(232, 244, 255, .3); border-radius: 10px; padding: 12px 16px; color: #e8f4ff; cursor: pointer; font-family: inherit; }
+.mission-card:hover, .mission-card.selected { border-color: #ffc93c; background: rgba(255, 201, 60, .14); }
+.mission-name { display: block; font-size: 17px; font-weight: 800; letter-spacing: .05em; }
+.mission-desc { display: block; font-size: 13px; color: #b8d0e4; margin-top: 3px; }
+.controls { font-size: 13px; line-height: 1.5; color: #9fb8cc; margin: 6px 0; }
+.best { font-size: 14px; color: #ffc93c; font-weight: 700; }
+.big-score { font-size: 56px; font-weight: 800; color: #37e08a; margin: 8px 0; font-variant-numeric: tabular-nums; }
+.buttons { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+.buttons button { background: #ffc93c; color: #1a1408; border: 0; border-radius: 8px; padding: 11px 18px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.buttons button:hover { background: #ffd75e; }
